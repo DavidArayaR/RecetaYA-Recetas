@@ -28,7 +28,8 @@ public class SolicitudReserva {
     @Column(name = "correlacion_id", nullable = false, unique = true)
     private UUID correlacionId;
 
-    @Column(name = "cuerpo_json", nullable = false, columnDefinition = "CLOB")
+    @jakarta.persistence.Lob
+    @Column(name = "cuerpo_json", nullable = false, length = org.hibernate.Length.LONG32)
     private String cuerpoJson;
 
     @Enumerated(EnumType.STRING)
